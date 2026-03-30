@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0a0015;
+}
+
+.container{
+width:800px;
+height:400px;
+display:flex;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 40px #7b2ff7;
+}
+
+/* LEFT SIDE */
+.left{
+flex:1;
+background:#000;
+padding:40px;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.left h2{
+margin-bottom:20px;
+}
+
+.input-box{
+margin-bottom:20px;
+}
+
+.input-box input{
+width:100%;
+background:transparent;
+border:none;
+border-bottom:1px solid #aaa;
+color:white;
+padding:10px;
+outline:none;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:25px;
+background:linear-gradient(90deg,#7b2ff7,#9f44d3);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #9f44d3;
+}
+
+/* RIGHT SIDE */
+.right{
+flex:1;
+background:linear-gradient(135deg,#7b2ff7,#9f44d3);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+clip-path:polygon(20% 0,100% 0,100% 100%,0% 100%);
+padding:20px;
+}
+@keyframes slideFromRight {
+    0%{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    100%{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+.animate-text{
+animation:slideFromRight 4s ease forwards;
+}
+p{
+margin-top:10px;
+opacity:0;
+animation:slideFromRight 1s ease forwards;
+animation-delay:0.5s;
+}
+
+.delay{
+animation-delay:0.7s;
+opacity:0;
+}
+
+a{
+color:#9f44d3;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<h2>Login</h2>
+
+<form action="/login_check" method="POST">
+<div class="input-box">
+<input type="text" name="username" placeholder="Username" required>
+</div>
+
+<div class="input-box">
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<button>Login</button>
+</form>
+
+<p style="margin-top:15px;">
+Don't have account? <a href="/register">Register</a>
+</p>
+
+</div>
+
+<!-- <div class="right">
+<div>
+<h1>WELCOME BACK!</h1>
+<p>Login to continue your weather journey 🌤</p>
+</div>
+</div> -->
+<div class="right">
+    <div>
+        <h1 class="animate-text">WELCOME BACK!</h1>
+        <p class="animate-text delay"><pre>        Login to continue your weather journey 🌤</pre></p>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>

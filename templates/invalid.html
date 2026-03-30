@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invalid</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0a0015;
+}
+
+/* SAME CONTAINER DESIGN */
+.container{
+width:800px;
+height:400px;
+display:flex;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 40px #ff0000;
+}
+
+/* LEFT */
+.left{
+flex:1;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* RIGHT */
+.right{
+flex:1;
+background:linear-gradient(135deg,#ff0000,#ff4e50);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+clip-path:polygon(20% 0,100% 0,100% 100%,0% 100%);
+}
+
+/* TEXT ANIMATION */
+@keyframes slideFromRight {
+0%{
+opacity:0;
+transform:translateX(100px);
+}
+100%{
+opacity:1;
+transform:translateX(0);
+}
+}
+
+@keyframes shake {
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+
+h1{
+animation:slideFromRight 1s ease forwards, shake 0.5s ease;
+text-shadow:0 0 10px #ff0000, 0 0 20px #ff4e50;
+}
+
+p{
+margin-top:10px;
+opacity:0;
+animation:slideFromRight 1s ease forwards;
+animation-delay:0.5s;
+}
+
+/* BUTTON */
+a{
+display:inline-block;
+margin-top:20px;
+padding:10px 20px;
+border-radius:20px;
+background:#fff;
+color:#ff0000;
+text-decoration:none;
+transition:0.3s;
+}
+
+a:hover{
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<h2>Login Failed 🙅🏻‍♀️</h2>
+</div>
+
+<div class="right">
+<div>
+<h1>OOPS !!</h1>
+<p>Wrong Username or Password</p>
+<a href="/">Try Again</a>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

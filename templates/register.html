@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0a0015;
+font-family:'Poppins',sans-serif;
+}
+
+.container{
+width:800px;
+height:400px;
+display:flex;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 40px #ff4ecd;
+}
+
+.left{
+flex:1;
+background:#000;
+padding:40px;
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.input-box input{
+width:100%;
+background:transparent;
+border:none;
+border-bottom:1px solid #aaa;
+color:white;
+padding:10px;
+margin-bottom:20px;
+outline:none;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:25px;
+background:linear-gradient(90deg,#ff4ecd,#ff6a88);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #ff4ecd;
+}
+
+.right{
+flex:1;
+background:linear-gradient(135deg,#ff4ecd,#ff6a88);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+clip-path:polygon(20% 0,100% 0,100% 100%,0% 100%);
+}
+
+@keyframes slideFromRight {
+    0%{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    100%{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+p{
+margin-top:10px;
+opacity:0;
+animation:slideFromRight 1s ease forwards;
+animation-delay:0.5s;
+}
+
+.animate-text{
+animation:slideFromRight 4s ease forwards;
+}
+
+.delay{
+animation-delay:0.7s;
+opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+<h2>Register</h2>
+
+<form action="/register_user" method="POST">
+<div class="input-box">
+<input type="text" name="username" placeholder="Username" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+</div>
+
+<button>Register</button>
+</form>
+</div>
+
+<!-- <div class="right">
+<div>
+<h1>JOIN US </h1>
+<p><pre>Create account & explore weather updates</pre></p>
+</div>
+</div> -->
+<div class="right">
+    <div>
+        <h1 class="animate-text"> JOIN US </h1>
+        <p class="animate-text delay"><h6>Create account & explore weather updates</h6></p>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
